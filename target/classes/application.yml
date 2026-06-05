@@ -1,0 +1,49 @@
+server:
+  port: 8001
+
+spring:
+  application:
+    name: utility-billing-system
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/wasac_billing
+    username: postgres
+    password: olga
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        format_sql: true
+        jdbc:
+          time_zone: Africa/Kigali
+    open-in-view: false
+    show-sql: false
+
+  jackson:
+    default-property-inclusion: non_null
+
+# Application-specific configuration
+app:
+  jwt:
+    # Base64-encoded 512-bit secret used to sign HS512 JWTs. Change in production.
+    secret: V0FTQUNfUkVHX1V0aWxpdHlfQmlsbGluZ19TeXN0ZW1fU3VwZXJfU2VjcmV0X0tleV8yMDI2X0NIQU5HRV9NRV9Jbl9Qcm9kdWN0aW9u
+    expiration-ms: 86400000   # 24 hours
+  seed:
+    admin-email: admin@wasac.rw
+    admin-password: Admin@123
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+    operationsSorter: method
+    tagsSorter: alpha
+  api-docs:
+    path: /v3/api-docs
+
+logging:
+  level:
+    org.springframework.security: INFO
+    com.wasac: INFO
